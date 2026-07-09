@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.6, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py FFFF                                            [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_report_exists ______________________________
+
+    def test_report_exists():
+        """Success criterion: Save the findings as a JSON file at /app/out.json."""
+>       assert Path("/app/out.json").exists(), "Expected /app/out.json to be created."
+E       AssertionError: Expected /app/out.json to be created.
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/out.json').exists
+E        +      where PosixPath('/app/out.json') = Path('/app/out.json')
+
+/tests/test_outputs.py:7: AssertionError
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Success criterion: Report the total number of requests."""
+>       with open("/app/out.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/out.json'
+
+/tests/test_outputs.py:12: FileNotFoundError
+_____________________________ test_unique_clients ______________________________
+
+    def test_unique_clients():
+        """Success criterion: Report the number of unique client IP addresses."""
+>       with open("/app/out.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/out.json'
+
+/tests/test_outputs.py:20: FileNotFoundError
+________________________________ test_top_path _________________________________
+
+    def test_top_path():
+        """Success criterion: Report the most frequently requested path."""
+>       with open("/app/out.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/out.json'
+
+/tests/test_outputs.py:28: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists - AssertionError: Expecte...
+FAILED ../tests/test_outputs.py::test_total_requests - FileNotFoundError: [Er...
+FAILED ../tests/test_outputs.py::test_unique_clients - FileNotFoundError: [Er...
+FAILED ../tests/test_outputs.py::test_top_path - FileNotFoundError: [Errno 2]...
+============================== 4 failed in 0.05s ===============================

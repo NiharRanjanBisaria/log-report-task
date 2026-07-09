@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.6, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Success criterion: Report the total number of requests."""
+        with open("/app/out.json") as f:
+            report = json.load(f)
+    
+>       assert report["total_requests"] == 6
+E       assert 5 == 6
+
+/tests/test_outputs.py:15: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_unique_clients
+PASSED ../tests/test_outputs.py::test_top_path
+FAILED ../tests/test_outputs.py::test_total_requests - assert 5 == 6
+========================= 1 failed, 3 passed in 0.04s ==========================
